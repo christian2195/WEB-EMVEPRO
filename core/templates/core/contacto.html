@@ -1,0 +1,106 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Contáctanos{% endblock %}
+
+{% block content %}
+
+
+    
+        Contáctanos
+        Estamos aquí para escucharte y atender tus requerimientos.
+    
+
+
+
+    
+        
+        
+        
+            
+                
+                    Envíanos un mensaje
+                    
+                    
+                        
+                        {% csrf_token %}
+                        
+                        
+                            
+                                Nombre completo
+                                
+                            
+                            
+                                Correo electrónico
+                                
+                            
+                            
+                                Asunto
+                                
+                            
+                            
+                                Mensaje
+                                
+                            
+                            
+                                
+                                     Enviar Mensaje
+                                
+                            
+                        
+                    
+                
+            
+        
+
+        
+        
+            
+                
+                    Información de Contacto
+                    
+                    
+                        
+                            
+                        
+                        
+                            Sede Principal
+                            Caracas, Distrito CapitalRepública Bolivariana de Venezuela
+                        
+                    
+                    
+                    
+                        
+                            
+                        
+                        
+                            Teléfonos
+                            +58 (212) 000-0000Lunes a Viernes, 8:00 am - 4:30 pm
+                        
+                    
+                    
+                    
+                        
+                            
+                        
+                        
+                            Correo Electrónico
+                            contacto@emvepro.gob.vesoporte@emvepro.gob.ve
+                        
+                    
+
+                    
+
+                    Síguenos en nuestras redes
+                    
+                        
+                        
+                        
+                    
+                
+            
+        
+
+    
+
+{% endblock %}

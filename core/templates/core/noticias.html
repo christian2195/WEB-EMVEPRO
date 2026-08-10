@@ -1,0 +1,65 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Noticias y Comunicados{% endblock %}
+
+{% block content %}
+
+
+    
+        Noticias y Comunicados
+        Mantente informado con las últimas novedades de EMVEPRO C.A.
+    
+
+
+
+    
+        
+        
+        {% for noticia in noticias %}
+        
+            
+                
+                
+                {% if noticia.imagen %}
+                    
+                {% else %}
+                    
+                        
+                    
+                {% endif %}
+                
+                
+                    
+                    {% if noticia.es_destacada %}
+                        Destacada
+                    {% else %}
+                        Noticia
+                    {% endif %}
+                    
+                    {{ noticia.titulo }}
+                    
+                        
+                        {{ noticia.resumen|truncatechars:100 }}
+                    
+                
+                
+                
+                     {{ noticia.fecha_creacion|date:"d M Y" }}
+                    Leer más
+                
+            
+        
+        
+        
+        {% empty %}
+        
+            
+            Aún no hay noticias publicadas
+            Visita el panel de administración para empezar a publicar.
+        
+        {% endfor %}
+
+    
+
+{% endblock %}

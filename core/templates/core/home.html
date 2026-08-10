@@ -1,0 +1,127 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Intranet - Inicio{% endblock %}
+
+{% block content %}
+<!-- Estilos para las tarjetas y el carrusel -->
+<style>
+    .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important; }
+</style>
+
+<!-- Banner Principal: Carrusel 100% limpio sin barras grises ni títulos -->
+<section class="position-relative bg-white shadow-sm mb-5" style="height: 380px; overflow: hidden; border-bottom: 1px solid #e0e0e0;">
+    
+    <div id="carruselEmvepro" class="carousel slide w-100 h-100" data-bs-ride="carousel">
+        <div class="carousel-inner w-100 h-100">
+            {% for foto in carrusel %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %} w-100 h-100">
+                <!-- Solo la imagen pura, sin títulos ni contenedores flotantes -->
+                <img src="{{ foto.imagen.url }}" class="d-block w-100 h-100" style="object-fit: cover;" alt="{{ foto.titulo }}">
+            </div>
+            {% empty %}
+            <!-- Mensaje por defecto si no hay fotos subidas en el panel -->
+            <div class="carousel-item active w-100 h-100 bg-light d-flex align-items-center justify-content-center">
+                <div class="text-secondary text-center p-3">
+                    <i class="bi bi-images fs-1 mb-2"></i>
+                    <p class="mb-0 fw-bold">Sube imágenes al carrusel desde el panel administrativo (/admin)</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Controles laterales para cambiar de imagen -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselEmvepro" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon bg-dark bg-opacity-50 rounded-circle p-3" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselEmvepro" data-bs-slide="next">
+            <span class="carousel-control-next-icon bg-dark bg-opacity-50 rounded-circle p-3" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+        </button>
+    </div>
+</section>
+
+<!-- Sección de Contenido Inferior -->
+<div class="container pb-5">
+    <div class="row g-4">
+        
+        <!-- Columna Izquierda: Noticia Destacada -->
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="text-white px-3 py-1 rounded-1 shadow-sm" style="background-color: #4c6b99; font-size: 0.9rem; font-weight: 600;">
+                    <i class="bi bi-star-fill text-warning me-1"></i> Destacado
+                </div>
+                <a href="{% url 'noticias' %}" class="text-decoration-none text-emvepro fw-bold small">Ver todas <i class="bi bi-arrow-right"></i></a>
+            </div>
+            
+            <div class="card border-0 shadow-sm hover-lift rounded-3 overflow-hidden">
+                {% if destacada %}
+                    <div class="row g-0">
+                        <div class="col-md-5" style="background-color: #f8f9fa; min-height: 250px;">
+                            {% if destacada.imagen %}
+                                <img src="{{ destacada.imagen.url }}" alt="{{ destacada.titulo }}" class="w-100 h-100" style="object-fit: cover;">
+                            {% else %}
+                                <div class="d-flex h-100 align-items-center justify-content-center text-muted"><i class="bi bi-image" style="font-size: 4rem; opacity: 0.2;"></i></div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body d-flex flex-column h-100 p-4">
+                                <h4 class="fw-bold text-emvepro mb-3">{{ destacada.titulo }}</h4>
+                                <p class="text-muted flex-grow-1" style="font-size: 0.95rem; line-height: 1.6;">{{ destacada.resumen|truncatechars:200 }}</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                                    <span class="text-secondary small fw-medium"><i class="bi bi-calendar3"></i> {{ destacada.fecha_creacion|date:"d de F, Y" }}</span>
+                                    <a href="{% url 'noticias' %}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold">Leer comunicado</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="card-body p-5 text-center bg-light">
+                        <i class="bi bi-newspaper text-muted mb-3 d-block" style="font-size: 3.5rem; opacity: 0.5;"></i>
+                        <h5 class="text-dark fw-bold">Aún no hay noticias destacadas</h5>
+                        <p class="text-secondary small mb-4">La información más relevante de la empresa aparecerá en este espacio.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Sidebar -->
+        <div class="col-lg-4">
+            <!-- Tarjeta de Perfil -->
+            <div class="card shadow-sm border-0 border-light hover-lift mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="rounded-circle border d-flex align-items-center justify-content-center bg-white shadow-sm me-3" style="width: 60px; height: 60px; overflow: hidden;">
+                            <img src="{% static 'core/images/logo.png' %}" alt="Avatar Emvepro" style="width: 85%; height: auto; object-fit: contain;">
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold text-dark">emvepro_ve</h6>
+                            <span class="badge bg-success mb-1">Cuenta Oficial</span>
+                            <br>
+                            <small class="text-muted" style="font-size: 0.75rem;">Empresa Venezolana de Producción</small>
+                        </div>
+                    </div>
+                    <p class="card-text text-muted mb-4" style="font-size: 0.85rem; line-height: 1.5;">Mantente al tanto de nuestras últimas actualizaciones y comunicados oficiales visitando nuestras plataformas digitales.</p>
+                    <a href="{% url 'quienes_somos' %}" class="btn btn-outline-secondary w-100 text-primary border-primary rounded-1 bg-white" style="font-size: 0.9rem; font-weight: 500;">Ver Perfil Corporativo</a>
+                </div>
+            </div>
+
+            <!-- Accesos Rápidos -->
+            <div class="card shadow-sm border-0 border-top border-4" style="border-color: var(--emvepro-blue) !important;">
+                <div class="card-header bg-white border-0 pt-4 pb-0">
+                    <h6 class="fw-bold text-emvepro mb-0"><i class="bi bi-lightning-charge-fill text-warning"></i> Accesos Rápidos</h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'intranet' %}" class="btn btn-light text-start border shadow-sm"><i class="bi bi-display text-emvepro me-2"></i> Intranet</a>
+                        <a href="{% url 'servicios' %}" class="btn btn-light text-start border shadow-sm"><i class="bi bi-box-seam text-emvepro me-2"></i> Nuestros Servicios</a>
+                        <a href="{% url 'noticias' %}" class="btn btn-light text-start border shadow-sm"><i class="bi bi-megaphone text-emvepro me-2"></i> Cartelera de Noticias</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
